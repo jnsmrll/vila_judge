@@ -1,0 +1,4 @@
+{"id": "p001", "category": "color", "prompt": "a red bicycle leaning against a blue wall", "questions": ["Is there a bicycle?", "Is the bicycle red?", "Is there a wall?", "Is the wall blue?"]}
+{"id": "p002", "category": "color", "prompt": "a yellow football on a green soccer field", "questions": ["Is there a football?", "Is the football yellow?", "Is there a soccer field?", "Is the soccer field green?"]}
+{"id": "p003", "category": "count", "prompt": "three apples on a brown table", "questions": ["Is there an apple?", "Are there three apples?", "Is there a brown table?"]}
+{"id": "p004", "category": "count", "prompt": "two cats sitting on a couch", "questions": ["Is there a couch?", "Are there two cats?", "is the cat on the couch?"]}
