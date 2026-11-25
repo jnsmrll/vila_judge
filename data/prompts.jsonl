@@ -1,4 +1,60 @@
-{"id": "p001", "category": "color", "prompt": "a red bicycle leaning against a blue wall", "questions": ["Is there a bicycle?", "Is the bicycle red?", "Is there a wall?", "Is the wall blue?"]}
-{"id": "p002", "category": "color", "prompt": "a yellow football on a green soccer field", "questions": ["Is there a football?", "Is the football yellow?", "Is there a soccer field?", "Is the soccer field green?"]}
-{"id": "p003", "category": "count", "prompt": "three apples on a brown table", "questions": ["Is there an apple?", "Are there three apples?", "Is there a brown table?"]}
-{"id": "p004", "category": "count", "prompt": "two cats sitting on a couch", "questions": ["Is there a couch?", "Are there two cats?", "is the cat on the couch?"]}
+{"id": "p001", "category": "two_object", "prompt": "a photo of a chair and a bench", "questions": ["Is there a chair?", "Is there a bench?"]}
+{"id": "p002", "category": "two_object", "prompt": "a photo of a cell phone and a horse", "questions": ["Is there a cell phone?", "Is there a horse?"]}
+{"id": "p003", "category": "two_object", "prompt": "a photo of a computer keyboard and a microwave", "questions": ["Is there a computer keyboard?", "Is there a microwave?"]}
+{"id": "p004", "category": "two_object", "prompt": "a photo of a fork and a knife", "questions": ["Is there a fork?", "Is there a knife?"]}
+{"id": "p005", "category": "two_object", "prompt": "a photo of a fork and a book", "questions": ["Is there a fork?", "Is there a book?"]}
+{"id": "p006", "category": "two_object", "prompt": "a photo of a computer mouse and a spoon", "questions": ["Is there a computer mouse?", "Is there a spoon?"]}
+{"id": "p007", "category": "two_object", "prompt": "a photo of a bench and a vase", "questions": ["Is there a bench?", "Is there a vase?"]}
+{"id": "p008", "category": "two_object", "prompt": "a photo of a surfboard and a suitcase", "questions": ["Is there a surfboard?", "Is there a suitcase?"]}
+{"id": "p009", "category": "two_object", "prompt": "a photo of a person and a bear", "questions": ["Is there a person?", "Is there a bear?"]}
+{"id": "p010", "category": "two_object", "prompt": "a photo of a horse and a train", "questions": ["Is there a horse?", "Is there a train?"]}
+{"id": "p011", "category": "two_object", "prompt": "a photo of a pizza and a book", "questions": ["Is there a pizza?", "Is there a book?"]}
+{"id": "p012", "category": "two_object", "prompt": "a photo of a bowl and a skis", "questions": ["Is there a bowl?", "Is there a skis?"]}
+{"id": "p013", "category": "two_object", "prompt": "a photo of a vase and a spoon", "questions": ["Is there a vase?", "Is there a spoon?"]}
+{"id": "p014", "category": "two_object", "prompt": "a photo of a sports ball and a cow", "questions": ["Is there a sports ball?", "Is there a cow?"]}
+{"id": "p015", "category": "two_object", "prompt": "a photo of a frisbee and a couch", "questions": ["Is there a frisbee?", "Is there a couch?"]}
+{"id": "p016", "category": "counting", "prompt": "a photo of two tv remotes", "questions": ["Is there a tv remote?", "Are there two tv remotes?"]}
+{"id": "p017", "category": "counting", "prompt": "a photo of two toilets", "questions": ["Is there a toilet?", "Are there two toilets?"]}
+{"id": "p018", "category": "counting", "prompt": "a photo of four vases", "questions": ["Is there a vase?", "Are there four vases?"]}
+{"id": "p019", "category": "counting", "prompt": "a photo of three cell phones", "questions": ["Is there a cell phone?", "Are there three cell phones?"]}
+{"id": "p020", "category": "counting", "prompt": "a photo of three birds", "questions": ["Is there a bird?", "Are there three birds?"]}
+{"id": "p021", "category": "counting", "prompt": "a photo of two bicycles", "questions": ["Is there a bicycle?", "Are there two bicycles?"]}
+{"id": "p022", "category": "counting", "prompt": "a photo of four giraffes", "questions": ["Is there a giraffe?", "Are there four giraffes?"]}
+{"id": "p023", "category": "counting", "prompt": "a photo of four frisbees", "questions": ["Is there a frisbee?", "Are there four frisbees?"]}
+{"id": "p024", "category": "counting", "prompt": "a photo of three persons", "questions": ["Is there a person?", "Are there three persons?"]}
+{"id": "p025", "category": "counting", "prompt": "a photo of four chairs", "questions": ["Is there a chair?", "Are there four chairs?"]}
+{"id": "p026", "category": "counting", "prompt": "a photo of two wine glasses", "questions": ["Is there a wine glass?", "Are there two wine glasses?"]}
+{"id": "p027", "category": "counting", "prompt": "a photo of three laptops", "questions": ["Is there a laptop?", "Are there three laptops?"]}
+{"id": "p028", "category": "counting", "prompt": "a photo of two pizzas", "questions": ["Is there a pizza?", "Are there two pizzas?"]}
+{"id": "p029", "category": "counting", "prompt": "a photo of two sandwichs", "questions": ["Is there a sandwich?", "Are there two sandwichs?"]}
+{"id": "p030", "category": "counting", "prompt": "a photo of two vases", "questions": ["Is there a vase?", "Are there two vases?"]}
+{"id": "p031", "category": "colors", "prompt": "a photo of a blue carrot", "questions": ["Is there a carrot?", "Is the carrot blue?"]}
+{"id": "p032", "category": "colors", "prompt": "a photo of a black vase", "questions": ["Is there a vase?", "Is the vase black?"]}
+{"id": "p033", "category": "colors", "prompt": "a photo of a brown computer keyboard", "questions": ["Is there a computer keyboard?", "Is the computer keyboard brown?"]}
+{"id": "p034", "category": "colors", "prompt": "a photo of a black skis", "questions": ["Is there a skis?", "Is the skis black?"]}
+{"id": "p035", "category": "colors", "prompt": "a photo of a green clock", "questions": ["Is there a clock?", "Is the clock green?"]}
+{"id": "p036", "category": "colors", "prompt": "a photo of a purple scissors", "questions": ["Is there a scissors?", "Is the scissors purple?"]}
+{"id": "p037", "category": "colors", "prompt": "a photo of a yellow carrot", "questions": ["Is there a carrot?", "Is the carrot yellow?"]}
+{"id": "p038", "category": "colors", "prompt": "a photo of an orange tv", "questions": ["Is there a tv?", "Is the tv orange?"]}
+{"id": "p039", "category": "colors", "prompt": "a photo of a yellow elephant", "questions": ["Is there an elephant?", "Is the elephant yellow?"]}
+{"id": "p040", "category": "colors", "prompt": "a photo of a pink car", "questions": ["Is there a car?", "Is the car pink?"]}
+{"id": "p041", "category": "colors", "prompt": "a photo of a white sandwich", "questions": ["Is there a sandwich?", "Is the sandwich white?"]}
+{"id": "p042", "category": "colors", "prompt": "a photo of an orange computer mouse", "questions": ["Is there a computer mouse?", "Is the computer mouse orange?"]}
+{"id": "p043", "category": "colors", "prompt": "a photo of a red potted plant", "questions": ["Is there a potted plant?", "Is the potted plant red?"]}
+{"id": "p044", "category": "colors", "prompt": "a photo of a blue book", "questions": ["Is there a book?", "Is the book blue?"]}
+{"id": "p045", "category": "colors", "prompt": "a photo of a red backpack", "questions": ["Is there a backpack?", "Is the backpack red?"]}
+{"id": "p046", "category": "color_attr", "prompt": "a photo of an orange potted plant and a black spoon", "questions": ["Is there a potted plant?", "Is there a spoon?", "Is the potted plant orange?", "Is the spoon black?"]}
+{"id": "p047", "category": "color_attr", "prompt": "a photo of a purple wine glass and a black apple", "questions": ["Is there a wine glass?", "Is there an apple?", "Is the wine glass purple?", "Is the apple black?"]}
+{"id": "p048", "category": "color_attr", "prompt": "a photo of a white bottle and a blue sheep", "questions": ["Is there a bottle?", "Is there a sheep?", "Is the bottle white?", "Is the sheep blue?"]}
+{"id": "p049", "category": "color_attr", "prompt": "a photo of an orange motorcycle and a pink donut", "questions": ["Is there a motorcycle?", "Is there a donut?", "Is the motorcycle orange?", "Is the donut pink?"]}
+{"id": "p050", "category": "color_attr", "prompt": "a photo of a yellow bowl and a white baseball glove", "questions": ["Is there a bowl?", "Is there a baseball glove?", "Is the bowl yellow?", "Is the baseball glove white?"]}
+{"id": "p051", "category": "color_attr", "prompt": "a photo of a white handbag and a red giraffe", "questions": ["Is there a handbag?", "Is there a giraffe?", "Is the handbag white?", "Is the giraffe red?"]}
+{"id": "p052", "category": "color_attr", "prompt": "a photo of a brown knife and a blue donut", "questions": ["Is there a knife?", "Is there a donut?", "Is the knife brown?", "Is the donut blue?"]}
+{"id": "p053", "category": "color_attr", "prompt": "a photo of a white wine glass and a brown giraffe", "questions": ["Is there a wine glass?", "Is there a giraffe?", "Is the wine glass white?", "Is the giraffe brown?"]}
+{"id": "p054", "category": "color_attr", "prompt": "a photo of a white banana and a black elephant", "questions": ["Is there a banana?", "Is there an elephant?", "Is the banana white?", "Is the elephant black?"]}
+{"id": "p055", "category": "color_attr", "prompt": "a photo of a pink skateboard and a black train", "questions": ["Is there a skateboard?", "Is there a train?", "Is the skateboard pink?", "Is the train black?"]}
+{"id": "p056", "category": "color_attr", "prompt": "a photo of a brown bed and a pink cell phone", "questions": ["Is there a bed?", "Is there a cell phone?", "Is the bed brown?", "Is the cell phone pink?"]}
+{"id": "p057", "category": "color_attr", "prompt": "a photo of a brown dining table and a white suitcase", "questions": ["Is there a dining table?", "Is there a suitcase?", "Is the dining table brown?", "Is the suitcase white?"]}
+{"id": "p058", "category": "color_attr", "prompt": "a photo of a blue vase and a black banana", "questions": ["Is there a vase?", "Is there a banana?", "Is the vase blue?", "Is the banana black?"]}
+{"id": "p059", "category": "color_attr", "prompt": "a photo of a red umbrella and a blue couch", "questions": ["Is there an umbrella?", "Is there a couch?", "Is the umbrella red?", "Is the couch blue?"]}
+{"id": "p060", "category": "color_attr", "prompt": "a photo of a green teddy bear and a brown kite", "questions": ["Is there a teddy bear?", "Is there a kite?", "Is the teddy bear green?", "Is the kite brown?"]}
