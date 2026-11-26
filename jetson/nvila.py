@@ -4,9 +4,13 @@ import os
 # grows memory in pieces which avoided OOM crash.
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
-import PIL.Image
+from collections.abc import Callable
+
 import torch
 from transformers import AutoModel
+
+GENERAL_MODEL: str = "Efficient-Large-Model/NVILA-Lite-2B-hf-preview"
+VERIFIER_MODEL: str = "Efficient-Large-Model/NVILA-Lite-2B-Verifier"
 
 
 def free_gpu():
@@ -16,15 +20,19 @@ def free_gpu():
     # print("GPU MB still in use after freeing:", torch.cuda.memory_allocated() // 2**20)
 
 
-def test_nvila_main(img):
+def _load(path: str):
     model = AutoModel.from_pretrained(
-        "Efficient-Large-Model/NVILA-Lite-2B-hf-preview",
+        path,
         trust_remote_code=True,
         device_map="auto",
         torch_dtype=torch.float16,
     )
-    print("inner LLM:", type(model.llm).__name__)
+    return model
 
+
+def load_general(model_path: str = GENERAL_MODEL) -> tuple[Callable, Callable]:
+    model = _load(model_path)
+    # print("inner LLM:", type(model.llm).__name__)
     # Wrap the inner LLM's generate() so it also hands back the scores
     # Qwen 2 is generating answer text on model.llm.generate
     captured = {}
@@ -37,7 +45,6 @@ def test_nvila_main(img):
         return out.sequences
 
     model.llm.generate = _generate_with_scores  # Swap in the wrapper (Monkey Patch)
-
     tokenizer = model.tokenizer
     yes_ids = [
         tokenizer.encode("Yes", add_special_tokens=False)[0],
@@ -48,85 +55,40 @@ def test_nvila_main(img):
         tokenizer.encode("no", add_special_tokens=False)[0],
     ]
 
-    # Cut away 'noise' in return
-    def answer(text):
+    @torch.inference_mode()
+    def ask(content) -> str:
+        """Free-text answer. content is a list of strings and/or images."""
+        text = model.generate_content(content)
         return text.split("assistant\n")[-1].strip()
 
-    @torch.inference_mode()
-    def ask(content):
-        response = answer(model.generate_content(content))
+    def p_yes(img, question) -> tuple[str, float]:
+        """P(yes) for one yes/no question about one image (judge A)."""
+        response = ask([img, question + " Answer with only yes or no."])
         p = torch.softmax(captured["first"], 0)
         py, pn = p[yes_ids].sum().item(), p[no_ids].sum().item()
         return response, py / (py + pn)
 
-    # yes/no questions with P(yes) - Judge A
-    for query in [
-        "Is there a dam in this image?",
-        "Is there a cat in this image?",
-        "Is there water in this image?",
-        "Is there a bridge in this image?",
-    ]:
-        response, prob = ask([img, query + " Answer with only yes or no."])
-        print(f"{query:35s} -> {response:5s} P(yes)={prob:.3f}")
-
-    # several images in one prompt - Judge C
-    response, _ = ask(
-        [
-            "Image 1:",
-            img,
-            "Image 2:",
-            img.rotate(180),
-            "Which image is upside down? Answer with the number only.",
-        ]
-    )
-    print("multi-image test ->", repr(response))
-    # print("GPU MB peak:", torch.cuda.max_memory_allocated() // 2**20)
+    return ask, p_yes
 
 
-def test_verifier(img):
-    model = AutoModel.from_pretrained(
-        "Efficient-Large-Model/NVILA-Lite-2B-Verifier",
-        trust_remote_code=True,
-        device_map="auto",
-        torch_dtype=torch.float16,
-    )
+def load_verifier(model_path: str = VERIFIER_MODEL) -> Callable:
+    model = _load(model_path)
     # Grab target token IDs
     yes_id = model.tokenizer.encode("yes", add_special_tokens=False)[0]
     no_id = model.tokenizer.encode("no", add_special_tokens=False)[0]
 
-    prompts = [
-        "a photo of a dam",
-        "an aerial photo of a large concrete dam with a bridge",
-        "a photo of a cat",
-        "a bowl of fruit on a table",
-    ]
-
-    # Judge B
-    for prompt in prompts:
+    @torch.inference_mode()
+    def p_yes(img, prompt) -> tuple[str, float]:
+        """P(yes) that img matches the whole prompt, using NVIDIA template for judge B."""
         query = (
             f"You are an AI assistant specializing in image analysis and ranking. Your task is to "
             f"analyze and compare image based on how well they match the given prompt. The given "
             f"prompt is:{prompt}. Please consider the prompt and the image to make a decision and "
             f"response directly with 'yes' or 'no'."
         )
-        with torch.inference_mode():
-            response, scores = model.generate_content([img, query])
+        response, scores = model.generate_content([img, query])
         yes, no = float(scores[0][0, yes_id]), float(scores[0][0, no_id])
         prob_yes = torch.softmax(torch.tensor([yes, no]), 0)[0].item()
-        print(
-            f"{prompt[:45]:45s} -> {response:3s}  yes={yes:6.2f}  no={no:6.2f}  P(yes)={prob_yes:.3f}"
-        )
-    # print("GPU MB peak:", torch.cuda.max_memory_allocated() // 2**20)
+        return response, prob_yes
 
-
-if __name__ == "__main__":
-    img = PIL.Image.open("test_images/hoover.jpg").convert("RGB")
-    img.thumbnail((512, 512))  # Resize to at most 512x512
-
-    print("=== General model (judges A and C)")
-    test_nvila_main(img)
-    free_gpu()
-    torch.cuda.reset_peak_memory_stats()
-    print("\n=== Verifier (judge B)")
-    test_verifier(img)
-    free_gpu()
+    return p_yes

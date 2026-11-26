@@ -15,6 +15,8 @@ SAMPLES_PER_CATEGORY = {
 }
 SEED = 0
 
+PLURAL_NOUNS = {"skis", "scissors"}
+
 
 def download_geneval() -> None:
     """Download GenEval metadata set for list of prompts and categories."""
@@ -64,17 +66,24 @@ def existence_questions(entry: dict) -> list[str]:
         word = item["class"]
         article = a_or_an(word)
         question = f"Is there {article} {word}?"
+        if word in PLURAL_NOUNS:
+            # Overwrite question for these.
+            question = f"Are there {word}?"
         questions.append(question)
     return questions
 
 
 def color_questions(entry: dict) -> list[str]:
     """Return a question to the color of an object in the picture."""
-    questions = [
-        f"Is the {item['class']} {item['color']}?"
-        for item in entry["include"]
-        if "color" in item
-    ]
+    questions = []
+    for item in entry["include"]:
+        if "color" not in item:
+            continue
+        word = item["class"]
+        question = f"Is the {word} {item['color']}?"
+        if word in PLURAL_NOUNS:
+            question = f"Are the {word} {item['color']}?"
+        questions.append(question)
     return questions
 
 
