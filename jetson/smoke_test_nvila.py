@@ -1,4 +1,3 @@
-import re
 import time
 from collections.abc import Callable
 
@@ -12,35 +11,16 @@ from shared import config as cfg
 def test_four_images(ask: Callable):
     prompt_id = "p004"
     prompt = "a photo of a fork and a knife"
-    question = f"Which image best matches the description '{prompt}'? Answer with the number only."
     imgs = [
         PIL.Image.open(cfg.PATH_IMAGES / prompt_id / f"seed{s}.png").convert("RGB")
         for s in range(4)
     ]
-    # 4 rotations: every seed is shown once at every position -> cancels position bias
-    orders = [[(s + r) % 4 for s in range(4)] for r in range(4)]
-    votes = [0, 0, 0, 0]  # votes[seed]
-    for order in orders:
-        name = str(order)
-        content = []
-        for k, seed in enumerate(order, start=1):
-            content.append(f"Image {k}:")
-            content.append(imgs[seed])
-        content.append(question)
-        torch.cuda.reset_peak_memory_stats()
-        t0 = time.perf_counter()
-        answer = ask(content)
-        seconds = time.perf_counter() - t0
-        peak_mb = torch.cuda.max_memory_allocated() // 2**20
-
-        match = re.search(r"[1-4]", answer)
-        picked = order[int(match.group()) - 1] if match else None
-        if picked is not None:
-            votes[picked] += 1
-        print(
-            f"{name:12s} -> {answer!r:10} seed={picked} {seconds:.1f}s peak={peak_mb} MB"
-        )
-    print("votes per seed:", votes)
+    torch.cuda.reset_peak_memory_stats()
+    t0 = time.perf_counter()
+    votes, answers = nvila.four_way_votes(ask, imgs, prompt)
+    seconds = time.perf_counter() - t0
+    peak_mb = torch.cuda.max_memory_allocated() // 2**20
+    print(f"answers {answers} votes per seed {votes} {seconds:.1f}s peak={peak_mb} MB")
 
 
 def test_nvila_main(img):

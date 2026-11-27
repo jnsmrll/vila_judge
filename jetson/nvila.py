@@ -1,5 +1,6 @@
 import gc
 import os
+import re
 
 # grows memory in pieces which avoided OOM crash.
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
@@ -68,6 +69,29 @@ def load_general(model_path: str = cfg.GENERAL_MODEL) -> tuple[Callable, Callabl
         return response, py / (py + pn)
 
     return ask, p_yes
+
+
+def four_way_votes(
+    ask: Callable, imgs: list, prompt: str
+) -> tuple[list[int], list[str]]:
+    """All 4 images in one prompt (judge C). imgs in seed order.
+    Returns votes per seed and the raw answers."""
+    question = f"Which image best matches the description '{prompt}'? Answer with the number only."
+    votes = [0, 0, 0, 0]  # votes[seed]
+    answers = []
+    # 4 rotations: every seed is shown once at every position to check bias
+    for r in range(4):
+        order = [(s + r) % 4 for s in range(4)]
+        content = []
+        for k, seed in enumerate(order, start=1):
+            content += [f"Image {k}:", imgs[seed]]
+        content.append(question)
+        answer = ask(content)
+        answers.append(answer)
+        match = re.search(r"[1-4]", answer)
+        if match:
+            votes[order[int(match.group()) - 1]] += 1
+    return votes, answers
 
 
 def load_verifier(model_path: str = cfg.VERIFIER_MODEL) -> Callable:
