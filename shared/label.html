@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Labeling</title>
+    <style>
+        #grid { display: flex; }
+        .card { flex: 1; margin: 8px; }
+        img { width: 100%; }
+        /* radios drawn as squares */
+        input { appearance: none; width: 18px; height: 18px; border: 2px solid #333; vertical-align: middle; }
+        input:checked { background: #333; }
+        #prompt { text-align: center; }
+        #progress { text-align: right; }
+        #buttons { text-align: center; }
+        button { font-size: 20px; padding: 10px 30px; margin: 8px; }
+    </style>
+</head>
+
+<body>
+    <p id="progress"></p>
+    <h2 id="prompt"></h2>
+    <div id="grid"></div>
+    <div id="buttons">
+        <button onclick="back()">Back</button>
+        <button onclick="clearChoices()">Clear</button>
+        <button onclick="next()">Next</button>
+    </div>
+
+    <script>
+        let prompts = [];
+        let labels = {};
+        let index = 0;
+
+        async function start() {
+            const res = await fetch("/api/state");
+            const state = await res.json();
+            prompts = state.prompts;
+            labels = state.labels;
+            index = state.start;
+            show();
+        }
+
+        function show() {
+            document.getElementById("progress").textContent =
+                `${Object.keys(labels).length} / ${prompts.length} labeled`;
+            if (index === prompts.length) {
+                document.getElementById("prompt").textContent = "All prompts labeled.";
+                document.getElementById("grid").innerHTML = "";
+                return;
+            }
+            const p = prompts[index];
+            const saved = labels[p.id];
+            document.getElementById("prompt").textContent = p.prompt;
+
+            let html = "";
+            for (const seed of p.order) {
+                const c = saved ? saved.correct[seed] : null;
+                const fav = saved ? saved.favorite === seed : false;
+                html += `
+          <div class="card">
+            <img src="/images/${p.id}/seed${seed}.png"><br>
+            <label><input type="radio" name="c${seed}" value="yes" ${c === true ? "checked" : ""}> Correct</label><br>
+            <label><input type="radio" name="c${seed}" value="no" ${c === false ? "checked" : ""}> Incorrect</label><br>
+            <label><input type="radio" name="fav" value="${seed}" ${fav ? "checked" : ""}> Favorite</label>
+          </div>`;
+            }
+            document.getElementById("grid").innerHTML = html;
+        }
+
+        async function next() {
+            if (index === prompts.length) return;
+            // collected in seed order, not display order
+            const correct = [];
+            for (let seed = 0; seed < 4; seed++) {
+                const choice = document.querySelector(`input[name="c${seed}"]:checked`);
+                if (!choice) return alert("Select every image as correct or incorrect.");
+                correct.push(choice.value === "yes");
+            }
+            const fav = document.querySelector('input[name="fav"]:checked');
+            if (!fav) return alert("Pick a favorite.");
+            const favorite = Number(fav.value);
+
+            const id = prompts[index].id;
+            const res = await fetch("/api/label", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id: id, correct: correct, favorite: favorite }),
+            });
+            if (!res.ok) return alert("Saving failed: " + res.status);
+            labels[id] = { correct: correct, favorite: favorite };
+            index++;
+            show();
+        }
+
+        function clearChoices() {
+            for (const input of document.querySelectorAll("input:checked")) {
+                input.checked = false;
+            }
+        }
+
+        function back() {
+            if (index > 0) {
+                index--;
+                show();
+            }
+        }
+
+        start();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,362 @@
+{
+ "p001": {
+  "correct": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "favorite": 2
+ },
+ "p002": {
+  "correct": [
+   true,
+   true,
+   false,
+   true
+  ],
+  "favorite": 1
+ },
+ "p003": {
+  "correct": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "favorite": 3
+ },
+ "p004": {
+  "correct": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "favorite": 2
+ },
+ "p005": {
+  "correct": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "favorite": 0
+ },
+ "p006": {
+  "correct": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "favorite": 1
+ },
+ "p007": {
+  "correct": [
+   true,
+   true,
+   false,
+   true
+  ],
+  "favorite": 0
+ },
+ "p008": {
+  "correct": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "favorite": 1
+ },
+ "p009": {
+  "correct": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "favorite": 0
+ },
+ "p010": {
+  "correct": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "favorite": 1
+ },
+ "p011": {
+  "correct": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "favorite": 0
+ },
+ "p012": {
+  "correct": [
+   false,
+   true,
+   true,
+   true
+  ],
+  "favorite": 3
+ },
+ "p013": {
+  "correct": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "favorite": 1
+ },
+ "p014": {
+  "correct": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "favorite": 3
+ },
+ "p015": {
+  "correct": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "favorite": 0
+ },
+ "p016": {
+  "correct": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "favorite": 2
+ },
+ "p017": {
+  "correct": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "favorite": 0
+ },
+ "p018": {
+  "correct": [
+   false,
+   false,
+   true,
+   true
+  ],
+  "favorite": 2
+ },
+ "p019": {
+  "correct": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "favorite": 1
+ },
+ "p020": {
+  "correct": [
+   false,
+   true,
+   true,
+   true
+  ],
+  "favorite": 3
+ },
+ "p021": {
+  "correct": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "favorite": 2
+ },
+ "p022": {
+  "correct": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "favorite": 0
+ },
+ "p023": {
+  "correct": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "favorite": 3
+ },
+ "p024": {
+  "correct": [
+   false,
+   true,
+   true,
+   true
+  ],
+  "favorite": 3
+ },
+ "p025": {
+  "correct": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "favorite": 0
+ },
+ "p026": {
+  "correct": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "favorite": 0
+ },
+ "p027": {
+  "correct": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "favorite": 1
+ },
+ "p028": {
+  "correct": [
+   true,
+   false,
+   true,
+   true
+  ],
+  "favorite": 3
+ },
+ "p029": {
+  "correct": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "favorite": 1
+ },
+ "p030": {
+  "correct": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "favorite": 3
+ },
+ "p031": {
+  "correct": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "favorite": 1
+ },
+ "p032": {
+  "correct": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "favorite": 1
+ },
+ "p033": {
+  "correct": [
+   true,
+   false,
+   true,
+   true
+  ],
+  "favorite": 2
+ },
+ "p034": {
+  "correct": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "favorite": 2
+ },
+ "p035": {
+  "correct": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "favorite": 0
+ },
+ "p036": {
+  "correct": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "favorite": 2
+ },
+ "p037": {
+  "correct": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "favorite": 0
+ },
+ "p038": {
+  "correct": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "favorite": 2
+ },
+ "p039": {
+  "correct": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "favorite": 0
+ },
+ "p040": {
+  "correct": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "favorite": 3
+ }
+}
