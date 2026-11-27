@@ -2,3 +2,4 @@ images/
 *.png
 __pycache__/
 *.log
+.vscode/

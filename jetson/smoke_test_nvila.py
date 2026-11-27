@@ -1,11 +1,12 @@
 import re
 import time
 from collections.abc import Callable
-from pathlib import Path
 
-import nvila
 import PIL.Image
 import torch
+
+from jetson import nvila
+from shared import config as cfg
 
 
 def test_four_images(ask: Callable):
@@ -13,7 +14,7 @@ def test_four_images(ask: Callable):
     prompt = "a photo of a fork and a knife"
     question = f"Which image best matches the description '{prompt}'? Answer with the number only."
     imgs = [
-        PIL.Image.open(Path("data/images") / prompt_id / f"seed{s}.png").convert("RGB")
+        PIL.Image.open(cfg.PATH_IMAGES / prompt_id / f"seed{s}.png").convert("RGB")
         for s in range(4)
     ]
     # 4 rotations: every seed is shown once at every position -> cancels position bias
@@ -43,7 +44,7 @@ def test_four_images(ask: Callable):
 
 
 def test_nvila_main(img):
-    ask, p_yes = nvila.load_general(nvila.GENERAL_MODEL)
+    ask, p_yes = nvila.load_general(cfg.GENERAL_MODEL)
     # yes/no questions with P(yes) - Judge A
     for query in [
         "Is there a dam in this image?",
@@ -71,7 +72,7 @@ def test_nvila_main(img):
 
 
 def test_verifier(img):
-    p_yes = nvila.load_verifier(nvila.VERIFIER_MODEL)
+    p_yes = nvila.load_verifier(cfg.VERIFIER_MODEL)
     prompts = [
         "a photo of a dam",
         "an aerial photo of a large concrete dam with a bridge",

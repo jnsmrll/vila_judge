@@ -1,6 +1,7 @@
 # Judge D: CLIPScore
 import PIL.Image
-from clip_judge import load_clip
+
+from jetson.clip_judge import load_clip
 
 # Same prompts as Judge B
 PROMPTS = [

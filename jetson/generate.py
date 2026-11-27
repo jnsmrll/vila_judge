@@ -1,58 +1,47 @@
 import json
 import subprocess
 import time
-from pathlib import Path
 
-PATH_SD = Path.home() / "stable-diffusion.cpp/build/bin/sd-cli"
-PATH_MODEL = Path.home() / "models/sd/v1-5-pruned-emaonly.safetensors"
-PATH_PROMPTS: Path = Path("data/demo_prompts.jsonl")
-PATH_OUT = Path("data/images")
-
-MODEL_SEEDS = range(4)  # 0,1,2,3
-MODEL_STEPS = 20
-MODEL_CFG = 7.5
-MODEL_SAMPLER = "euler_a"
-MODEL_OUTSIZE = 512
-
+from shared import config as cfg
 
 if __name__ == "__main__":
     # Read prompts from JSONL file
-    with open(PATH_PROMPTS) as f:
+    with open(cfg.PATH_PROMPTS) as f:
         prompts = [json.loads(line) for line in f if line.strip()]
 
     # Generate images for each prompt and seed
     for prompt in prompts:
         prompt_text = prompt["prompt"]
         prompt_id = prompt["id"]
-        out_dir = PATH_OUT / prompt_id
+        out_dir = cfg.PATH_IMAGES / prompt_id
         out_dir.mkdir(parents=True, exist_ok=True)
         print(f"Generating images for prompt {prompt_id}: {prompt_text}")
-        for seed in MODEL_SEEDS:
+        for seed in cfg.SD_SEEDS:
             out_file = out_dir / f"seed{seed}.png"
             if out_file.exists():
                 print(f"Skipping existing file: {out_file}")
                 continue
             tmp_file = out_file.with_suffix(".tmp.png")
             cmd = [
-                str(PATH_SD),
+                str(cfg.SD_CLI),
                 "--model",
-                str(PATH_MODEL),
+                str(cfg.SD_WEIGHTS),
                 "--prompt",
                 prompt_text,
                 "--output",
                 str(tmp_file),
                 "--height",
-                str(MODEL_OUTSIZE),
+                str(cfg.SD_OUTSIZE),
                 "--width",
-                str(MODEL_OUTSIZE),
+                str(cfg.SD_OUTSIZE),
                 "--seed",
                 str(seed),
                 "--steps",
-                str(MODEL_STEPS),
+                str(cfg.SD_STEPS),
                 "--cfg-scale",
-                str(MODEL_CFG),
+                str(cfg.SD_CFG),
                 "--sampling-method",
-                MODEL_SAMPLER,
+                cfg.SD_SAMPLER,
             ]
             print("Running command:", " ".join(cmd))
             start_time = time.time()

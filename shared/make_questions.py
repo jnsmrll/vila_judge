@@ -1,35 +1,25 @@
 import json
 import random
 from collections import defaultdict
-from pathlib import Path
 from urllib import request
 
-URL = "https://raw.githubusercontent.com/djghosh13/geneval/main/prompts/evaluation_metadata.jsonl"
-METADATA_PATH: Path = Path("data/geneval_metadata.jsonl")
-OUTPUT_PATH: Path = Path("data/prompts.jsonl")
-SAMPLES_PER_CATEGORY = {
-    "two_object": 15,
-    "counting": 15,
-    "colors": 15,
-    "color_attr": 15,
-}
-SEED = 0
+from shared import config as cfg
 
 PLURAL_NOUNS = {"skis", "scissors"}
 
 
 def download_geneval() -> None:
     """Download GenEval metadata set for list of prompts and categories."""
-    if METADATA_PATH.exists():
+    if cfg.PATH_GENEVAL.exists():
         print("GenEval metadata found locally, skipping download.")
         return
-    request.urlretrieve(URL, METADATA_PATH)
+    request.urlretrieve(cfg.GENEVAL_URL, cfg.PATH_GENEVAL)
     print("Downloaded GenEval metadata.")
 
 
 def load_metadata() -> list[dict]:
     """Load the GenEval metadata entries."""
-    with METADATA_PATH.open() as file:
+    with cfg.PATH_GENEVAL.open() as file:
         entries = [json.loads(line) for line in file if line.strip()]
     return entries
 
@@ -38,16 +28,16 @@ def group_by_tag(entries: list[dict]) -> dict[str, list[dict]]:
     """Group the metadata entries by tag group."""
     grouped_entries = defaultdict(list)
     for entry in entries:
-        if entry["tag"] in SAMPLES_PER_CATEGORY:
+        if entry["tag"] in cfg.Qs_SAMPLES_PER_CATEGORY:
             grouped_entries[entry["tag"]].append(entry)
     return dict(grouped_entries)
 
 
 def sample_entries(groups: dict) -> list[dict]:
     """Take `n` samples of each tag at random."""
-    rng = random.Random(SEED)
+    rng = random.Random(cfg.Qs_SAMPLE_SEED)
     results = []
-    for tag, n in SAMPLES_PER_CATEGORY.items():
+    for tag, n in cfg.Qs_SAMPLES_PER_CATEGORY.items():
         results.extend(rng.sample(groups[tag], n))
     return results
 
@@ -121,7 +111,7 @@ if __name__ == "__main__":
                 "questions": questions,
             }
         )
-    with OUTPUT_PATH.open("w") as file:
+    with cfg.PATH_PROMPTS.open("w") as file:
         for record in records:
             line = json.dumps(record)
             file.write(line + "\n")

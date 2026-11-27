@@ -5,10 +5,10 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 import torch
 from transformers import CLIPModel, CLIPProcessor
 
-CLIP_MODEL: str = "openai/clip-vit-base-patch32"
+from shared import config as cfg
 
 
-def load_clip(model_path=CLIP_MODEL) -> Callable:
+def load_clip(model_path=cfg.CLIP_MODEL) -> Callable:
     model = CLIPModel.from_pretrained(model_path).to("cuda")
     model.eval()
     processor = CLIPProcessor.from_pretrained(model_path)

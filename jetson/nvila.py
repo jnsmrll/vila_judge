@@ -9,8 +9,7 @@ from collections.abc import Callable
 import torch
 from transformers import AutoModel
 
-GENERAL_MODEL: str = "Efficient-Large-Model/NVILA-Lite-2B-hf-preview"
-VERIFIER_MODEL: str = "Efficient-Large-Model/NVILA-Lite-2B-Verifier"
+from shared import config as cfg
 
 
 def free_gpu():
@@ -30,7 +29,7 @@ def _load(path: str):
     return model
 
 
-def load_general(model_path: str = GENERAL_MODEL) -> tuple[Callable, Callable]:
+def load_general(model_path: str = cfg.GENERAL_MODEL) -> tuple[Callable, Callable]:
     model = _load(model_path)
     # print("inner LLM:", type(model.llm).__name__)
     # Wrap the inner LLM's generate() so it also hands back the scores
@@ -71,7 +70,7 @@ def load_general(model_path: str = GENERAL_MODEL) -> tuple[Callable, Callable]:
     return ask, p_yes
 
 
-def load_verifier(model_path: str = VERIFIER_MODEL) -> Callable:
+def load_verifier(model_path: str = cfg.VERIFIER_MODEL) -> Callable:
     model = _load(model_path)
     # Grab target token IDs
     yes_id = model.tokenizer.encode("yes", add_special_tokens=False)[0]
