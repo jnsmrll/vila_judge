@@ -81,7 +81,7 @@ def counting_questions(entry: dict) -> list[str]:
     """Return a question about the number of occurrences of an object."""
     phrase = entry["prompt"].removeprefix("a photo of ")
     if any(item["count"] > 1 for item in entry["include"]):
-        return [f"Are there {phrase}?"]
+        return [f"Are there exactly {phrase}?"]
     return []
 
 
