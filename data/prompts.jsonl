@@ -13,21 +13,21 @@
 {"id": "p013", "category": "two_object", "prompt": "a photo of a vase and a spoon", "questions": ["Is there a vase?", "Is there a spoon?"]}
 {"id": "p014", "category": "two_object", "prompt": "a photo of a sports ball and a cow", "questions": ["Is there a sports ball?", "Is there a cow?"]}
 {"id": "p015", "category": "two_object", "prompt": "a photo of a frisbee and a couch", "questions": ["Is there a frisbee?", "Is there a couch?"]}
-{"id": "p016", "category": "counting", "prompt": "a photo of two tv remotes", "questions": ["Is there a tv remote?", "Are there two tv remotes?"]}
-{"id": "p017", "category": "counting", "prompt": "a photo of two toilets", "questions": ["Is there a toilet?", "Are there two toilets?"]}
-{"id": "p018", "category": "counting", "prompt": "a photo of four vases", "questions": ["Is there a vase?", "Are there four vases?"]}
-{"id": "p019", "category": "counting", "prompt": "a photo of three cell phones", "questions": ["Is there a cell phone?", "Are there three cell phones?"]}
-{"id": "p020", "category": "counting", "prompt": "a photo of three birds", "questions": ["Is there a bird?", "Are there three birds?"]}
-{"id": "p021", "category": "counting", "prompt": "a photo of two bicycles", "questions": ["Is there a bicycle?", "Are there two bicycles?"]}
-{"id": "p022", "category": "counting", "prompt": "a photo of four giraffes", "questions": ["Is there a giraffe?", "Are there four giraffes?"]}
-{"id": "p023", "category": "counting", "prompt": "a photo of four frisbees", "questions": ["Is there a frisbee?", "Are there four frisbees?"]}
-{"id": "p024", "category": "counting", "prompt": "a photo of three persons", "questions": ["Is there a person?", "Are there three persons?"]}
-{"id": "p025", "category": "counting", "prompt": "a photo of four chairs", "questions": ["Is there a chair?", "Are there four chairs?"]}
-{"id": "p026", "category": "counting", "prompt": "a photo of two wine glasses", "questions": ["Is there a wine glass?", "Are there two wine glasses?"]}
-{"id": "p027", "category": "counting", "prompt": "a photo of three laptops", "questions": ["Is there a laptop?", "Are there three laptops?"]}
-{"id": "p028", "category": "counting", "prompt": "a photo of two pizzas", "questions": ["Is there a pizza?", "Are there two pizzas?"]}
-{"id": "p029", "category": "counting", "prompt": "a photo of two sandwichs", "questions": ["Is there a sandwich?", "Are there two sandwichs?"]}
-{"id": "p030", "category": "counting", "prompt": "a photo of two vases", "questions": ["Is there a vase?", "Are there two vases?"]}
+{"id": "p016", "category": "counting", "prompt": "a photo of two tv remotes", "questions": ["Is there a tv remote?", "Are there exactly two tv remotes?"]}
+{"id": "p017", "category": "counting", "prompt": "a photo of two toilets", "questions": ["Is there a toilet?", "Are there exactly two toilets?"]}
+{"id": "p018", "category": "counting", "prompt": "a photo of four vases", "questions": ["Is there a vase?", "Are there exactly four vases?"]}
+{"id": "p019", "category": "counting", "prompt": "a photo of three cell phones", "questions": ["Is there a cell phone?", "Are there exactly three cell phones?"]}
+{"id": "p020", "category": "counting", "prompt": "a photo of three birds", "questions": ["Is there a bird?", "Are there exactly three birds?"]}
+{"id": "p021", "category": "counting", "prompt": "a photo of two bicycles", "questions": ["Is there a bicycle?", "Are there exactly two bicycles?"]}
+{"id": "p022", "category": "counting", "prompt": "a photo of four giraffes", "questions": ["Is there a giraffe?", "Are there exactly four giraffes?"]}
+{"id": "p023", "category": "counting", "prompt": "a photo of four frisbees", "questions": ["Is there a frisbee?", "Are there exactly four frisbees?"]}
+{"id": "p024", "category": "counting", "prompt": "a photo of three persons", "questions": ["Is there a person?", "Are there exactly three persons?"]}
+{"id": "p025", "category": "counting", "prompt": "a photo of four chairs", "questions": ["Is there a chair?", "Are there exactly four chairs?"]}
+{"id": "p026", "category": "counting", "prompt": "a photo of two wine glasses", "questions": ["Is there a wine glass?", "Are there exactly two wine glasses?"]}
+{"id": "p027", "category": "counting", "prompt": "a photo of three laptops", "questions": ["Is there a laptop?", "Are there exactly three laptops?"]}
+{"id": "p028", "category": "counting", "prompt": "a photo of two pizzas", "questions": ["Is there a pizza?", "Are there exactly two pizzas?"]}
+{"id": "p029", "category": "counting", "prompt": "a photo of two sandwichs", "questions": ["Is there a sandwich?", "Are there exactly two sandwichs?"]}
+{"id": "p030", "category": "counting", "prompt": "a photo of two vases", "questions": ["Is there a vase?", "Are there exactly two vases?"]}
 {"id": "p031", "category": "colors", "prompt": "a photo of a blue carrot", "questions": ["Is there a carrot?", "Is the carrot blue?"]}
 {"id": "p032", "category": "colors", "prompt": "a photo of a black vase", "questions": ["Is there a vase?", "Is the vase black?"]}
 {"id": "p033", "category": "colors", "prompt": "a photo of a brown computer keyboard", "questions": ["Is there a computer keyboard?", "Is the computer keyboard brown?"]}
