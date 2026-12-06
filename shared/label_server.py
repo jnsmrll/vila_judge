@@ -86,3 +86,5 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     print(f"Labeling on http://localhost:{cfg.PORT}")
     ThreadingHTTPServer(("127.0.0.1", cfg.PORT), Handler).serve_forever()
+
+    # python -m shared.label_server

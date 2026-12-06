@@ -1,3 +1,4 @@
+import argparse
 import json
 import subprocess
 import time
@@ -5,9 +6,21 @@ import time
 from shared import config as cfg
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "mode",
+        nargs="?",
+        choices=["demo"],
+        help="Optional mode (pass 'demo' to run demo paths)",
+    )
+    args = parser.parse_args()
     # Read prompts from JSONL file
+
     with open(cfg.PATH_PROMPTS) as f:
         prompts = [json.loads(line) for line in f if line.strip()]
+    if args.mode == "demo":
+        with open(cfg.PATH_PROMPTS_DEMO) as f:
+            prompts = [json.loads(line) for line in f if line.strip()]
 
     # Generate images for each prompt and seed
     for prompt in prompts:
@@ -49,3 +62,5 @@ if __name__ == "__main__":
             tmp_file.replace(out_file)
             elapsed_time = time.time() - start_time
             print(f"Generated image saved to {out_file} in {elapsed_time:.2f} seconds")
+
+# python -m jetson.generate demo

@@ -1,3 +1,4 @@
+import argparse
 import json
 import time
 
@@ -7,8 +8,12 @@ from jetson import clip_judge, nvila
 from shared import config as cfg
 
 
-def load_prompts() -> list[dict]:
-    with open(cfg.PATH_PROMPTS) as f:
+def load_prompts(mode: str | None = None) -> list[dict]:
+    if mode:
+        path = cfg.PATH_PROMPTS_DEMO
+    else:
+        path = cfg.PATH_PROMPTS
+    with open(path) as f:
         prompts = [json.loads(line) for line in f if line.strip()]
     return prompts
 
@@ -104,8 +109,16 @@ def judge_d(prompts):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "mode",
+        nargs="?",
+        choices=["demo"],
+        help="Optional mode (pass 'demo' to run demo paths)",
+    )
+    args = parser.parse_args()
     cfg.PATH_SCORES.parent.mkdir(exist_ok=True)
-    prompts = load_prompts()
+    prompts = load_prompts(args.mode)
 
     judge_a(prompts)
     nvila.free_gpu()
@@ -118,3 +131,6 @@ if __name__ == "__main__":
 
     judge_d(prompts)
     nvila.free_gpu()
+
+
+# python -m jetson.judge demo

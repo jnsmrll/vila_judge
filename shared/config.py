@@ -2,6 +2,7 @@ from pathlib import Path
 
 # Paths
 PATH_PROMPTS: Path = Path("data/prompts.jsonl")
+PATH_PROMPTS_DEMO: Path = Path("data/demo_prompts.jsonl")
 PATH_IMAGES = Path("data/images")
 PATH_LABELS: Path = Path("data/labels.json")
 PATH_LABELING: Path = Path("shared/label.html")
